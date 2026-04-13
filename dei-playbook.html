@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The DEI Implementation Playbook | HR Success Centre</title>
+  <meta name="description" content="A practical, strategic framework for building diverse, equitable, and inclusive workplaces. For leaders and HR teams ready to move beyond theory to measurable progress." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Design Tokens ─── */
+    :root {
+      --emerald:       #07472E;
+      --emerald-mid:   #19BC6A;
+      --lime:          #C8F481;
+      --lime-light:    #DEFDA0;
+      --cream:         #FBFFF3;
+      --coral:         #FF6F43;
+      --coral-light:   #FFE4D9;
+      --lilac:         #99A1FF;
+      --lilac-light:   #DCDCF9;
+      --body-text:     #2B4538;
+      --muted:         #6B8877;
+      --border:        rgba(7,71,46,0.1);
+      --white:         #FFFFFF;
+    }
+
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--body-text);
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+    }
+
+    /* ─── Progress bar ─── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--coral), var(--lilac));
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--emerald);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+      color: var(--lime);
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+    .btn-dl {
+      background: var(--lime);
+      color: var(--emerald);
+      border: none;
+      padding: 0.4375rem 1.125rem;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    .btn-dl:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(200,244,129,0.35); }
+
+    /* ─── TOC dots ─── */
+    .toc {
+      position: fixed;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      z-index: 90;
+    }
+    .toc-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(7,71,46,0.18);
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .toc-dot.active, .toc-dot:hover {
+      background: var(--emerald);
+      transform: scale(1.6);
+    }
+    .toc-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 1.125rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--emerald);
+      color: var(--cream);
+      white-space: nowrap;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.6875rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s;
+      letter-spacing: 0;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .toc-dot:hover::after { opacity: 1; }
+
+    /* ─── Hero ─── */
+    .hero {
+      background: var(--emerald);
+      min-height: 100vh;
+      padding: 8rem 4rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -15%;
+      width: 70vw; height: 70vw;
+      background: radial-gradient(circle, rgba(25,188,106,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -10%;
+      width: 50vw; height: 50vw;
+      background: radial-gradient(circle, rgba(200,244,129,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(200,244,129,0.12);
+      border: 1px solid rgba(200,244,129,0.25);
+      color: var(--coral);
+      padding: 0.3125rem 0.875rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+      width: fit-content;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.75rem, 7vw, 6rem);
+      font-weight: 500;
+      color: var(--cream);
+      letter-spacing: -0.035em;
+      line-height: 1.03;
+      max-width: 880px;
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+    .hero h1 em {
+      color: var(--coral);
+      font-style: normal;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.9375rem, 2vw, 1.125rem);
+      color: rgba(251,255,243,0.5);
+      max-width: 520px;
+      margin-bottom: 3rem;
+      letter-spacing: -0.01em;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      position: relative;
+    }
+
+    .hero-meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .hero-meta-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(251,255,243,0.3);
+    }
+    .hero-meta-value {
+      font-size: 0.9rem;
+      color: rgba(251,255,243,0.75);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    /* ─── Main content ─── */
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 5.5rem 2rem;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.875rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--emerald);
+      margin-top: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h2:first-of-type { margin-top: 0; }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--emerald);
+      margin-top: 2rem;
+      margin-bottom: 0.625rem;
+      line-height: 1.3;
+    }
+
+    h4 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--emerald);
+      margin-bottom: 0.375rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.78;
+      color: var(--body-text);
+      margin-bottom: 1.125rem;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    strong { font-weight: 600; color: var(--emerald); }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1.125rem;
+    }
+
+    li { margin-bottom: 0.625rem; line-height: 1.65; }
+
+    /* ─── Callouts ─── */
+    .callout {
+      border-radius: 14px;
+      padding: 1.625rem 1.75rem;
+      margin: 2rem 0;
+      display: flex;
+      gap: 1.125rem;
+      align-items: flex-start;
+    }
+    .callout.highlight {
+      background: rgba(200,244,129,0.1);
+      border: 1px solid rgba(200,244,129,0.3);
+    }
+
+    .callout h4 { margin-top: 0; }
+
+    /* ─── Section tags ─── */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.875rem;
+    }
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 1px;
+      background: currentColor;
+    }
+    .section-tag.coral { color: var(--coral); }
+    .section-tag.green { color: var(--emerald-mid); }
+
+    /* ─── Examples ─── */
+    .example-box {
+      background: rgba(251,255,243,0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.125rem 1.375rem;
+      margin: 1.5rem 0;
+    }
+    .example-label {
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--emerald-mid);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    /* ─── 2-column ─── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+    .col-card {
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+    .col-card h4 { margin-top: 0; }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--emerald);
+      padding: 3rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      margin-top: 5rem;
+    }
+    .footer-left { display: flex; flex-direction: column; gap: 0.3rem; }
+    .footer-brand { color: var(--lime); font-size: 1rem; font-weight: 500; letter-spacing: -0.02em; }
+    .footer-sub   { color: rgba(251,255,243,0.35); font-size: 0.8125rem; }
+
+    /* ─── Print ─── */
+    @media print {
+      #progress-bar, nav, .toc, .btn-dl { display: none !important; }
+      body { background: white; }
+      .hero { min-height: auto; padding: 3rem; }
+      h2 { break-after: avoid; }
+      main { max-width: 100%; padding: 2rem; }
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+      main { padding: 3.5rem 1.5rem; }
+      .toc { display: none; }
+      nav { padding: 0 1.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 5.5rem 1.5rem 3rem; }
+      h2 { font-size: 1.875rem; }
+      .hero h1 { font-size: 2.5rem; }
+      main { padding: 2.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div id="progress-bar"></div>
+
+<!-- Navigation -->
+<nav>
+  <a href="https://hrsuccesscentre.com" class="nav-brand" target="_blank" rel="noopener">
+    HR Success Centre
+  </a>
+  <div class="nav-actions">
+    <button class="btn-dl" onclick="window.print()" title="Save as PDF via browser print">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v7M3.5 5.5l3 3 3-3M1 10h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Save as PDF
+    </button>
+  </div>
+</nav>
+
+<!-- TOC dots -->
+<div class="toc">
+  <div class="toc-dot active" data-label="Overview" onclick="scrollTo('intro')"></div>
+  <div class="toc-dot" data-label="Why It Matters" onclick="scrollTo('business-case')"></div>
+  <div class="toc-dot" data-label="Phase 1: Leadership" onclick="scrollTo('phase1')"></div>
+  <div class="toc-dot" data-label="Phase 2: Assessment" onclick="scrollTo('phase2')"></div>
+  <div class="toc-dot" data-label="Phase 3: Hiring" onclick="scrollTo('phase3')"></div>
+  <div class="toc-dot" data-label="Phase 4: Culture" onclick="scrollTo('phase4')"></div>
+  <div class="toc-dot" data-label="Phase 5: Measurement" onclick="scrollTo('phase5')"></div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero" id="intro">
+  <div class="hero-eyebrow">🎯 DEI Implementation Playbook · HR Success Centre</div>
+  <h1>Building a Diverse, <em>Equitable</em>, and Inclusive Workplace</h1>
+  <p class="hero-sub">A practical, strategic framework for moving from aspiration to measurable progress through leadership commitment, fact-based assessment, bias-resistant hiring, inclusive culture, and data-driven accountability.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">For</span>
+      <span class="hero-meta-value">Leaders & HR Teams</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Approach</span>
+      <span class="hero-meta-value">5-Phase Implementation</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Timeline</span>
+      <span class="hero-meta-value">6–12 months to launch</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Focus</span>
+      <span class="hero-meta-value">Strategy · Data · Systems</span>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- BUSINESS CASE -->
+<section id="business-case">
+  <div class="section-tag green">Why It Matters</div>
+  <h2>The DEI Business Case</h2>
+
+  <h3>Financial Performance</h3>
+  <p>More diverse leadership teams deliver better returns. Companies with gender-diverse executive teams are significantly more likely to outperform financially, and those that make DEI part of everyday business consistently widen the gap over competitors.</p>
+
+  <h3>Innovation and Decision-Making</h3>
+  <p>Diverse teams surface more perspectives, challenge assumptions, and make smarter decisions. That difference is not academic — industry research links inclusive teams to faster product development, stronger customer insights, and reduced risk from blind spots.</p>
+
+  <h3>Talent Attraction and Retention</h3>
+  <p>Today's workforce expects DEI. Most candidates say diversity matters when choosing an employer, and a strong DEI signal is now table stakes for retaining ambitious employees.</p>
+
+  <h3>The Business Imperative</h3>
+  <p>DEI is not a one-off program. It is a system for how work gets done, how talent gets developed, and how opportunity is shared. Organizations that treat it as a core capability gain sustainable competitive advantage.</p>
+
+  <h3 style="margin-top: 2.5rem;">DEI Maturity Framework</h3>
+  <p>Understanding where you are today is the first step to moving forward:</p>
+
+  <ul>
+    <li><strong>Stage 0 – Compliance:</strong> DEI activity exists only to meet legal requirements.</li>
+    <li><strong>Stage 1 – Reactive:</strong> DEI is addressed when problems occur, often through ad hoc responses.</li>
+    <li><strong>Stage 2 – Proactive:</strong> The organization sets measurable goals and begins pilot initiatives.</li>
+    <li><strong>Stage 3 – Planned:</strong> DEI work is resourced, tracked, and embedded in HR processes.</li>
+    <li><strong>Stage 4 – Strategic:</strong> DEI is integrated across business planning and leadership development.</li>
+  </ul>
+</section>
+
+<!-- PHASE 1 -->
+<section id="phase1">
+  <div class="section-tag coral">Phase 1</div>
+  <h2>Foundation & Leadership Commitment</h2>
+  <p>Strong DEI systems start at the top. Leaders must own DEI as a business priority and allocate resources to sustain it.</p>
+
+  <h3>1.1 Secure Leadership Commitment</h3>
+  <p>Begin by presenting the business case with clear data on financial performance, innovation, and retention. Align DEI goals with company strategy and assign C-suite sponsors for the work. Include DEI objectives in executive performance reviews and allocate dedicated budget.</p>
+
+  <h3>1.2 Establish Governance</h3>
+  <p>Appoint a DEI leader with direct access to the CEO and board. Create a governance structure that includes HR, legal, business leaders, and employee representatives. Ensure the team can act, not just advise.</p>
+
+  <h3>1.3 Set Clear Goals</h3>
+  <p>Use SMART criteria — specific, measurable, achievable, relevant, time-bound. Set both short-term (6–12 months) and longer-term (2–5 years) goals. Make them transparent and review quarterly.</p>
+
+  <div class="example-box">
+    <span class="example-label">Example Goals</span>
+    <ul>
+      <li>Increase underrepresented representation in leadership by 15% in 18 months</li>
+      <li>Close pay gaps across demographic groups by fiscal year-end</li>
+      <li>Achieve 80% employee agreement that the workplace is inclusive</li>
+      <li>Reduce attrition among underrepresented employees by 25% over two years</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PHASE 2 -->
+<section id="phase2">
+  <div class="section-tag coral">Phase 2</div>
+  <h2>Assessment & Diagnostic</h2>
+  <p>Effective action depends on understanding your current state. Measure representation, pay, talent movement, and employee experience.</p>
+
+  <h3>2.1 Conduct a Comprehensive Audit</h3>
+  <p>Start with hard data on workforce demographics by role, function, level, and geography. Analyze pay equity across comparable roles and track promotion rates by demographic. Examine your hiring funnel from applicant to offer.</p>
+
+  <h3>2.2 Capture Employee Experience</h3>
+  <p>Numbers are important, but people experience inclusion differently. Run anonymous pulse surveys, conduct focus groups with underrepresented employees, and analyze exit and stay interviews for demographic patterns. Ask about psychological safety, voice, and access to opportunity.</p>
+
+  <h3>2.3 Review Talent Processes</h3>
+  <p>Measure candidate diversity at each stage of recruiting. Track conversion rates from interview to offer by demographic. Examine promotion and lateral movement rates. Identify where diverse candidates exit the funnel.</p>
+
+  <h3>2.4 Diagnose Retention and Advancement</h3>
+  <p>Retention is a crucial signal of inclusion. Compare turnover rates for underrepresented groups. Track promotion rates and time-to-promotion. Look at career path progress across populations.</p>
+</section>
+
+<!-- PHASE 3 -->
+<section id="phase3">
+  <div class="section-tag coral">Phase 3</div>
+  <h2>Inclusive, Bias-Resistant Talent Practices</h2>
+  <p>Hiring and promotion systems move the diversity needle fastest. Six strategic interventions eliminate bias at every touchpoint.</p>
+
+  <h3>3.1 Design Inclusive Role Profiles</h3>
+  <p>Audit job descriptions for exclusionary language and unrealistic requirements. Use impact-focused descriptions. Separate must-haves from nice-to-haves. Include salary ranges and highlight benefits that support diverse employees.</p>
+
+  <h3>3.2 Implement Blind Screening</h3>
+  <p>Remove names, gender markers, photos, and graduation years from initial reviews. Research shows blind screening increases diverse candidates advancing to interviews by significant margins.</p>
+
+  <h3>3.3 Structure Interviews</h3>
+  <p>Define the role's success outcomes first. Ask every candidate the same behavioral questions using STAR methodology. Build scoring rubrics before interviewing. Add work samples to test actual capability.</p>
+
+  <h3>3.4 Assemble Diverse Panels</h3>
+  <p>Include at least three interviewers with diverse perspectives. Train your team on recognizing and interrupting bias. Run calibration sessions to identify and address rating inconsistencies.</p>
+
+  <h3>3.5 Expand Sourcing Channels</h3>
+  <p>Partner with HBCUs, Hispanic-serving institutions, and professional associations for underrepresented communities. Overhaul your referral program to incentivize diverse candidates. Show up at diversity-focused job fairs and events.</p>
+
+  <h3>3.6 Emphasize Skills-Based Hiring</h3>
+  <p>Reassess degree requirements. Use work samples, simulations, and project-based evaluations. Evaluate potential, learning agility, and transferable skills. Open pathways for bootcamp graduates and career changers.</p>
+</section>
+
+<!-- PHASE 4 -->
+<section id="phase4">
+  <div class="section-tag coral">Phase 4</div>
+  <h2>Inclusive Culture & Capability</h2>
+  <p>A truly inclusive workplace combines capability-building with policies and practices that support everyone.</p>
+
+  <h3>4.1 Build DEI Capability</h3>
+  <p>Provide bias awareness and inclusive leadership programs for all people managers. Use scenario-based learning tied to real workplace challenges. Make training ongoing, not one-time. Measure behavioral change.</p>
+
+  <h3>4.2 Launch Employee Resource Groups</h3>
+  <p>ERGs are vital sources of belonging and insight. Secure executive sponsors for each group, allocate resources, and define clear goals. Enable ERGs to influence policy while fostering broader allyship.</p>
+
+  <h3>4.3 Update Policies</h3>
+  <p>Expand flexible work, parental leave, and caregiving support. Improve accessibility for physical and digital spaces. Clarify accommodation processes. Strengthen anti-discrimination and anti-harassment policies.</p>
+
+  <h3>4.4 Develop Mentorship and Sponsorship</h3>
+  <p>Establish formal mentorship for career development and skill-building. Create sponsorship processes that connect diverse talent with senior advocates. Track sponsorship outcomes: promotions, assignments, visibility.</p>
+
+  <h3>4.5 Make Meetings Inclusive</h3>
+  <p>Share agendas in advance. Actively solicit input from quieter participants. Use round-robin speaking. Acknowledge ideas appropriately. Document decisions and rationale. Provide multiple ways to contribute.</p>
+</section>
+
+<!-- PHASE 5 -->
+<section id="phase5">
+  <div class="section-tag coral">Phase 5</div>
+  <h2>Measurement, Reporting & Continuous Improvement</h2>
+  <p>Measurement makes DEI a business discipline.</p>
+
+  <h3>5.1 Track Core Metrics</h3>
+  <p>Focus on outcomes, not just activity. Measure representation by role, level, and function. Track hiring funnel conversion rates, promotion and retention rates, pay equity, and inclusion sentiment. Monitor ERG participation and impact.</p>
+
+  <h3>5.2 Report Transparently</h3>
+  <p>Provide quarterly DEI updates to leadership. Publish annual summaries of progress, priorities, and gaps. Share key findings with employees in accessible formats. Transparency builds trust and accountability.</p>
+
+  <h3>5.3 Build Continuous Improvement</h3>
+  <p>Make DEI part of business planning and talent reviews. Use regular retrospectives to adjust priorities. Treat DEI work as iterative: test, learn, scale. Elevate lessons from successes and setbacks.</p>
+
+  <div class="callout highlight">
+    <div>
+      <h4 style="margin-top: 0;">What Success Looks Like</h4>
+      <p>DEI is integrated into planning, budgeting, and performance management. Teams adapt based on evidence. The organization improves measurably year over year.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section>
+  <h2 style="margin-top: 4rem;">Moving Forward</h2>
+  <p>This playbook is a practical roadmap, not a checklist. The most effective DEI strategies combine strong leadership, honest diagnosis, inclusive systems, and disciplined accountability.</p>
+  <p>Start with the foundations. Use data to guide action. Embed inclusive practices into how work gets done. When DEI is treated as a core business capability, it becomes a sustainable competitive advantage.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-left">
+    <div class="footer-brand">HR Success Centre</div>
+    <div class="footer-sub">Building equitable workplaces through strategic DEI</div>
+  </div>
+</footer>
+
+<script>
+  // Reading progress
+  window.addEventListener('scroll', function() {
+    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progress-bar').style.width = scrolled + '%';
+  });
+
+  // TOC navigation
+  function scrollTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // TOC dot highlighting
+  const sections = ['intro', 'business-case', 'phase1', 'phase2', 'phase3', 'phase4', 'phase5'];
+  window.addEventListener('scroll', function() {
+    let current = '';
+    sections.forEach(id => {
+      const element = document.getElementById(id);
+      if (element.offsetTop <= window.scrollY + 200) {
+        current = id;
+      }
+    });
+    document.querySelectorAll('.toc-dot').forEach(dot => {
+      dot.classList.remove('active');
+    });
+    if (current) {
+      const index = sections.indexOf(current);
+      document.querySelectorAll('.toc-dot')[index].classList.add('active');
+    }
+  });
+</script>
+
+</body>
+</html>
